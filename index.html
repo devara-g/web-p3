@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMP PGRI 3 Bogor - Website Sekolah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --accent: #fbbf24;
+            --background: #ffffff;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navbar -->
+    <nav id="mainNavbar" class="bg-blue-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="school" class="w-8 h-8"></i>
+                    <span class="text-xl font-bold">SMP PGRI 3 Bogor</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#" onclick="showSection('berita'); return false;" class="hover:text-yellow-400 transition">Berita Terbaru</a>
+                    <a href="#" onclick="showSection('galeri'); return false;" class="hover:text-yellow-400 transition">Galeri Sekolah</a>
+                    <div class="relative group">
+                        <a href="#" class="hover:text-yellow-400 transition flex items-center">
+                            Program
+                            <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                        </a>
+                        <div class="absolute top-full left-0 mt-2 w-48 bg-blue-800 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                            <a href="#" onclick="showSection('kurikulum'); return false;" class="block px-4 py-2 hover:bg-blue-700 rounded-t-lg">Penjelasan Kurikulum</a>
+                            <a href="#" onclick="showSection('ekskul'); return false;" class="block px-4 py-2 hover:bg-blue-700 rounded-b-lg">List Ekskul</a>
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <a href="#" class="hover:text-yellow-400 transition flex items-center">
+                            Tentang Kami
+                            <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                        </a>
+                        <div class="absolute top-full left-0 mt-2 w-48 bg-blue-800 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                            <a href="#" onclick="showSection('sejarah'); return false;" class="block px-4 py-2 hover:bg-blue-700 rounded-t-lg">Sejarah</a>
+                            <a href="#" onclick="showSection('visi-misi'); return false;" class="block px-4 py-2 hover:bg-blue-700">Visi Misi</a>
+                            <a href="#" onclick="showSection('struktur'); return false;" class="block px-4 py-2 hover:bg-blue-700 rounded-b-lg">Struktur Organisasi</a>
+                        </div>
+                    </div>
+                    <a href="#" onclick="showSection('kontak'); return false;" class="hover:text-yellow-400 transition">Kontak</a>
+                    <button onclick="openLoginModal()" class="bg-yellow-400 text-blue-900 px-4 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition">
+                        Login
+                    </button>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden" onclick="toggleMobileMenu()">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <a href="#" onclick="showSection('berita'); toggleMobileMenu(); return false;" class="block py-2 hover:text-yellow-400">Berita Terbaru</a>
+                <a href="#" onclick="showSection('galeri'); toggleMobileMenu(); return false;" class="block py-2 hover:text-yellow-400">Galeri Sekolah</a>
+                <a href="#" onclick="showSection('kurikulum'); toggleMobileMenu(); return false;" class="block py-2 hover:text-yellow-400">Penjelasan Kurikulum</a>
+                <a href="#" onclick="showSection('ekskul'); toggleMobileMenu(); return false;" class="block py-2 hover:text-yellow-400">List Ekskul</a>
+                <a href="#" onclick="showSection('sejarah'); toggleMobileMenu(); return false;" class="block py-2 hover:text-yellow-400">Sejarah</a>
+                <a href="#" onclick="showSection('visi-misi'); toggleMobileMenu(); return false;" class="block py-2 hover:text-yellow-400">Visi Misi</a>
+                <a href="#" onclick="showSection('struktur'); toggleMobileMenu(); return false;" class="block py-2 hover:text-yellow-400">Struktur Organisasi</a>
+                <a href="#" onclick="showSection('kontak'); toggleMobileMenu(); return false;" class="block py-2 hover:text-yellow-400">Kontak</a>
+                <button onclick="openLoginModal(); toggleMobileMenu();" class="w-full bg-yellow-400 text-blue-900 px-4 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition mt-2">
+                    Login
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div id="mainContent">
+        <!-- Homepage Hero Section -->
+        <section id="home" class="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-20">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Selamat Datang di SMP PGRI 3 Bogor</h1>
+                <p class="text-xl md:text-2xl mb-8">Membangun Generasi Unggul, Berkarakter, dan Berprestasi</p>
+                <div class="flex justify-center space-x-4">
+                    <button onclick="showSection('berita')" class="bg-yellow-400 text-blue-900 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition">
+                        Lihat Berita Terbaru
+                    </button>
+                    <button onclick="showSection('galeri')" class="bg-transparent border-2 border-yellow-400 text-yellow-400 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-400 hover:text-blue-900 transition">
+                        Galeri Sekolah
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Berita Terbaru Section -->
+        <section id="berita" class="py-16 hidden">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-blue-900 mb-8 text-center">Berita Terbaru</h2>
+                <div class="grid md:grid-cols-3 gap-6" id="beritaContainer">
+                    <!-- Dummy berita akan diisi oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeri Sekolah Section -->
+        <section id="galeri" class="py-16 bg-gray-50 hidden">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-blue-900 mb-8 text-center">Galeri Sekolah</h2>
+                <div class="grid md:grid-cols-3 gap-4" id="galeriContainer">
+                    <!-- Dummy galeri akan diisi oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Penjelasan Kurikulum Section -->
+        <section id="kurikulum" class="py-16 hidden">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-blue-900 mb-8 text-center">Penjelasan Kurikulum</h2>
+                <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-8">
+                    <p class="text-gray-700 mb-4">
+                        SMP PGRI 3 Bogor menggunakan Kurikulum Merdeka yang dirancang untuk memberikan kebebasan kepada siswa dalam mengembangkan potensi mereka. Kurikulum ini mengintegrasikan:
+                    </p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Pembelajaran berbasis proyek (Project-Based Learning)</li>
+                        <li>Pengembangan karakter dan nilai-nilai Pancasila</li>
+                        <li>Pembelajaran literasi dan numerasi yang kuat</li>
+                        <li>Pengembangan keterampilan abad 21 (4C: Critical Thinking, Creativity, Communication, Collaboration)</li>
+                        <li>Integrasi teknologi dalam pembelajaran</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- List Ekskul Section -->
+        <section id="ekskul" class="py-16 bg-gray-50 hidden">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-blue-900 mb-8 text-center">List Ekstrakurikuler</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="ekskulContainer">
+                    <!-- Dummy ekskul akan diisi oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sejarah Section -->
+        <section id="sejarah" class="py-16 hidden">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-blue-900 mb-8 text-center">Sejarah Sekolah</h2>
+                <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-8">
+                    <p class="text-gray-700 mb-4">
+                        SMP PGRI 3 Bogor didirikan pada tahun 1985 dengan tujuan memberikan pendidikan berkualitas bagi masyarakat Bogor dan sekitarnya. Sekolah ini merupakan bagian dari jaringan sekolah PGRI yang memiliki komitmen kuat terhadap peningkatan mutu pendidikan.
+                    </p>
+                    <p class="text-gray-700 mb-4">
+                        Sejak berdiri, SMP PGRI 3 Bogor telah mengalami berbagai perkembangan dan peningkatan fasilitas. Sekolah ini telah menghasilkan ribuan alumni yang berhasil melanjutkan pendidikan ke jenjang yang lebih tinggi dan berkontribusi positif bagi masyarakat.
+                    </p>
+                    <p class="text-gray-700">
+                        Dengan semangat "Bersama Membangun Generasi Unggul", SMP PGRI 3 Bogor terus berkomitmen untuk memberikan pendidikan terbaik bagi setiap siswa.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visi Misi Section -->
+        <section id="visi-misi" class="py-16 bg-gray-50 hidden">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-blue-900 mb-8 text-center">Visi dan Misi</h2>
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-white rounded-lg shadow-lg p-8 mb-6">
+                        <h3 class="text-2xl font-bold text-blue-900 mb-4">Visi</h3>
+                        <p class="text-gray-700">
+                            Menjadi sekolah unggulan yang menghasilkan lulusan berkarakter, berprestasi, dan siap menghadapi tantangan global dengan mengedepankan nilai-nilai keagamaan dan kebangsaan.
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <h3 class="text-2xl font-bold text-blue-900 mb-4">Misi</h3>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>Menyelenggarakan pendidikan yang berkualitas dan berkarakter</li>
+                            <li>Mengembangkan potensi siswa secara optimal melalui pembelajaran yang inovatif</li>
+                            <li>Menanamkan nilai-nilai keagamaan dan kebangsaan dalam kehidupan sehari-hari</li>
+                            <li>Membangun kerjasama dengan orang tua dan masyarakat untuk meningkatkan mutu pendidikan</li>
+                            <li>Menyediakan fasilitas dan lingkungan belajar yang kondusif</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Struktur Organisasi Section -->
+        <section id="struktur" class="py-16 hidden">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-blue-900 mb-8 text-center">Struktur Organisasi</h2>
+                <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-8">
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-yellow-400 pl-4">
+                            <h3 class="text-xl font-bold text-blue-900">Kepala Sekolah</h3>
+                            <p class="text-gray-700">Dr. H. Ahmad Sudrajat, M.Pd</p>
+                        </div>
+                        <div class="border-l-4 border-yellow-400 pl-4">
+                            <h3 class="text-xl font-bold text-blue-900">Wakil Kepala Sekolah</h3>
+                            <p class="text-gray-700">Bidang Kurikulum: Siti Nurhaliza, S.Pd</p>
+                            <p class="text-gray-700">Bidang Kesiswaan: Budi Santoso, S.Pd</p>
+                            <p class="text-gray-700">Bidang Sarana Prasarana: Indra Gunawan, S.Pd</p>
+                        </div>
+                        <div class="border-l-4 border-yellow-400 pl-4">
+                            <h3 class="text-xl font-bold text-blue-900">Guru dan Staf</h3>
+                            <p class="text-gray-700">Tim pengajar profesional yang berdedikasi tinggi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontak Section -->
+        <section id="kontak" class="py-16 bg-gray-50 hidden">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-blue-900 mb-8 text-center">Hubungi Kami</h2>
+                <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                    <!-- Contact Form -->
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <h3 class="text-2xl font-bold text-blue-900 mb-4">Kirim Pesan</h3>
+                        <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2">Nama</label>
+                                <input type="text" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-400">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2">Email</label>
+                                <input type="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-400">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2">Subjek</label>
+                                <input type="text" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-400">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2">Pesan</label>
+                                <textarea required rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-400"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-yellow-400 text-blue-900 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition">
+                                Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+                    <!-- Contact Info -->
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <h3 class="text-2xl font-bold text-blue-900 mb-4">Informasi Kontak</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i data-lucide="map-pin" class="w-6 h-6 text-yellow-400 mr-3 mt-1"></i>
+                                <div>
+                                    <p class="font-semibold text-gray-700">Alamat</p>
+                                    <p class="text-gray-600">Jl. Raya Bogor No. 123, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16133</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-lucide="phone" class="w-6 h-6 text-yellow-400 mr-3 mt-1"></i>
+                                <div>
+                                    <p class="font-semibold text-gray-700">Telepon</p>
+                                    <p class="text-gray-600">(0251) 1234567</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-lucide="mail" class="w-6 h-6 text-yellow-400 mr-3 mt-1"></i>
+                                <div>
+                                    <p class="font-semibold text-gray-700">Email</p>
+                                    <p class="text-gray-600">info@smpgri3bogor.sch.id</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-lucide="globe" class="w-6 h-6 text-yellow-400 mr-3 mt-1"></i>
+                                <div>
+                                    <p class="font-semibold text-gray-700">Website</p>
+                                    <p class="text-gray-600">www.smpgri3bogor.sch.id</p>
+                                </div>
+                            </div>
+                            <div class="pt-4">
+                                <p class="font-semibold text-gray-700 mb-3">Media Sosial</p>
+                                <div class="flex space-x-4">
+                                    <a href="#" class="text-blue-600 hover:text-blue-800">
+                                        <i data-lucide="facebook" class="w-6 h-6"></i>
+                                    </a>
+                                    <a href="#" class="text-pink-600 hover:text-pink-800">
+                                        <i data-lucide="instagram" class="w-6 h-6"></i>
+                                    </a>
+                                    <a href="#" class="text-blue-400 hover:text-blue-600">
+                                        <i data-lucide="twitter" class="w-6 h-6"></i>
+                                    </a>
+                                    <a href="#" class="text-red-600 hover:text-red-800">
+                                        <i data-lucide="youtube" class="w-6 h-6"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-blue-900">Login</h2>
+                <button onclick="closeLoginModal()" class="text-gray-500 hover:text-gray-700">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <button onclick="login('admin')" class="w-full bg-blue-900 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition flex items-center justify-center">
+                    <i data-lucide="shield" class="w-5 h-5 mr-2"></i>
+                    Admin Login
+                </button>
+                <button onclick="login('user')" class="w-full bg-yellow-400 text-blue-900 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition flex items-center justify-center">
+                    <i data-lucide="user" class="w-5 h-5 mr-2"></i>
+                    User Login
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard (Hidden by default) -->
+    <div id="adminDashboard" class="hidden">
+        <!-- Admin Navbar -->
+        <nav class="bg-blue-900 text-white shadow-lg">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="shield" class="w-8 h-8"></i>
+                        <span class="text-xl font-bold">Admin Dashboard</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span id="adminName" class="text-yellow-400">Admin</span>
+                        <button onclick="logout()" class="bg-red-600 px-4 py-2 rounded-lg hover:bg-red-700 transition">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="flex">
+            <!-- Sidebar -->
+            <aside class="w-64 bg-gray-800 text-white min-h-screen">
+                <nav class="p-4 space-y-2">
+                    <a href="#" onclick="showAdminSection('galeri-admin'); return false;" class="admin-nav-item flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-700 transition">
+                        <i data-lucide="image" class="w-5 h-5"></i>
+                        <span>Kelola Galeri</span>
+                    </a>
+                    <a href="#" onclick="showAdminSection('berita-admin'); return false;" class="admin-nav-item flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-700 transition">
+                        <i data-lucide="newspaper" class="w-5 h-5"></i>
+                        <span>Update Berita</span>
+                    </a>
+                    <a href="#" onclick="showAdminSection('kalender-admin'); return false;" class="admin-nav-item flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-700 transition">
+                        <i data-lucide="calendar" class="w-5 h-5"></i>
+                        <span>Kalender Acara</span>
+                    </a>
+                    <a href="#" onclick="showAdminSection('pengguna-admin'); return false;" class="admin-nav-item flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-700 transition">
+                        <i data-lucide="users" class="w-5 h-5"></i>
+                        <span>Peran Pengguna</span>
+                    </a>
+                    <a href="#" onclick="showAdminSection('pengaturan-admin'); return false;" class="admin-nav-item flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-700 transition">
+                        <i data-lucide="settings" class="w-5 h-5"></i>
+                        <span>Pengaturan</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Admin Content Area -->
+            <main class="flex-1 p-8 bg-gray-50">
+                <!-- Kelola Galeri Section -->
+                <div id="galeri-admin" class="admin-section hidden">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6">Kelola Galeri</h2>
+                    <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+                        <h3 class="text-xl font-semibold mb-4">Upload Foto Baru</h3>
+                        <form onsubmit="handleUploadFoto(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-gray-700 mb-2">Judul Foto</label>
+                                <input type="text" id="fotoJudul" required class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Upload File</label>
+                                <input type="file" id="fotoFile" accept="image/*" required class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                            </div>
+                            <button type="submit" class="bg-yellow-400 text-blue-900 px-6 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition">
+                                Upload Foto
+                            </button>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="text-xl font-semibold mb-4">Daftar Foto</h3>
+                        <div class="grid md:grid-cols-3 gap-4" id="adminGaleriContainer">
+                            <!-- Foto akan diisi oleh JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Update Berita Section -->
+                <div id="berita-admin" class="admin-section hidden">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6">Update Berita</h2>
+                    <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+                        <h3 class="text-xl font-semibold mb-4">Buat Berita Baru</h3>
+                        <form onsubmit="handleCreateBerita(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-gray-700 mb-2">Judul Berita</label>
+                                <input type="text" id="beritaJudul" required class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Konten</label>
+                                <textarea id="beritaKonten" rows="10" required class="w-full px-4 py-2 border border-gray-300 rounded-lg"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Gambar (URL)</label>
+                                <input type="url" id="beritaGambar" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                            </div>
+                            <div class="flex space-x-4">
+                                <button type="submit" class="bg-yellow-400 text-blue-900 px-6 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition">
+                                    Simpan Draft
+                                </button>
+                                <button type="button" onclick="previewBerita()" class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition">
+                                    Preview
+                                </button>
+                                <button type="button" onclick="publishBerita()" class="bg-green-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-green-700 transition">
+                                    Publish
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="text-xl font-semibold mb-4">Daftar Berita</h3>
+                        <div id="adminBeritaContainer">
+                            <!-- Berita akan diisi oleh JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kalender Acara Section -->
+                <div id="kalender-admin" class="admin-section hidden">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6">Kalender Acara</h2>
+                    <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+                        <h3 class="text-xl font-semibold mb-4">Tambah Acara Baru</h3>
+                        <form onsubmit="handleTambahAcara(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-gray-700 mb-2">Nama Acara</label>
+                                <input type="text" id="acaraNama" required class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Tanggal Mulai</label>
+                                    <input type="date" id="acaraTanggalMulai" required class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Tanggal Selesai</label>
+                                    <input type="date" id="acaraTanggalSelesai" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Deskripsi</label>
+                                <textarea id="acaraDeskripsi" rows="4" required class="w-full px-4 py-2 border border-gray-300 rounded-lg"></textarea>
+                            </div>
+                            <button type="submit" class="bg-yellow-400 text-blue-900 px-6 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition">
+                                Tambah Acara
+                            </button>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="text-xl font-semibold mb-4">Daftar Acara</h3>
+                        <div id="adminAcaraContainer">
+                            <!-- Acara akan diisi oleh JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Peran Pengguna Section -->
+                <div id="pengguna-admin" class="admin-section hidden">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6">Peran Pengguna</h2>
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead>
+                                    <tr class="border-b">
+                                        <th class="text-left p-4">Nama</th>
+                                        <th class="text-left p-4">Email</th>
+                                        <th class="text-left p-4">Peran</th>
+                                        <th class="text-left p-4">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="penggunaTableBody">
+                                    <tr class="border-b">
+                                        <td class="p-4">Admin Utama</td>
+                                        <td class="p-4">admin@smpgri3bogor.sch.id</td>
+                                        <td class="p-4"><span class="bg-red-100 text-red-800 px-2 py-1 rounded">Admin</span></td>
+                                        <td class="p-4">
+                                            <button class="text-blue-600 hover:text-blue-800 mr-2">Edit</button>
+                                            <button class="text-red-600 hover:text-red-800">Hapus</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-4">Guru A</td>
+                                        <td class="p-4">guru.a@smpgri3bogor.sch.id</td>
+                                        <td class="p-4"><span class="bg-blue-100 text-blue-800 px-2 py-1 rounded">Guru</span></td>
+                                        <td class="p-4">
+                                            <button class="text-blue-600 hover:text-blue-800 mr-2">Edit</button>
+                                            <button class="text-red-600 hover:text-red-800">Hapus</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-4">Siswa Contoh</td>
+                                        <td class="p-4">siswa@smpgri3bogor.sch.id</td>
+                                        <td class="p-4"><span class="bg-green-100 text-green-800 px-2 py-1 rounded">Siswa</span></td>
+                                        <td class="p-4">
+                                            <button class="text-blue-600 hover:text-blue-800 mr-2">Edit</button>
+                                            <button class="text-red-600 hover:text-red-800">Hapus</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pengaturan Section -->
+                <div id="pengaturan-admin" class="admin-section hidden">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6">Pengaturan</h2>
+                    <div class="bg-white rounded-lg shadow-lg p-6 space-y-6">
+                        <div>
+                            <h3 class="text-xl font-semibold mb-4">Informasi Sekolah</h3>
+                            <form class="space-y-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Nama Sekolah</label>
+                                    <input type="text" value="SMP PGRI 3 Bogor" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Alamat</label>
+                                    <textarea rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg">Jl. Raya Bogor No. 123, Kecamatan Bogor Selatan, Kota Bogor, Jawa Barat 16133</textarea>
+                                </div>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-gray-700 mb-2">Telepon</label>
+                                        <input type="text" value="(0251) 1234567" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-700 mb-2">Email</label>
+                                        <input type="email" value="info@smpgri3bogor.sch.id" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                                    </div>
+                                </div>
+                                <button type="submit" class="bg-yellow-400 text-blue-900 px-6 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition">
+                                    Simpan Perubahan
+                                </button>
+                            </form>
+                        </div>
+                        <div class="border-t pt-6">
+                            <h3 class="text-xl font-semibold mb-4">Tema Website</h3>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="radio" name="theme" value="light" checked class="mr-2">
+                                    <span>Light Mode</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="theme" value="dark" class="mr-2">
+                                    <span>Dark Mode</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- User Dashboard (Hidden by default) -->
+    <div id="userDashboard" class="hidden">
+        <!-- User Navbar -->
+        <nav class="bg-blue-900 text-white shadow-lg">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="user" class="w-8 h-8"></i>
+                        <span class="text-xl font-bold">Portal Siswa & Orang Tua</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span id="userName" class="text-yellow-400">User</span>
+                        <button onclick="logout()" class="bg-red-600 px-4 py-2 rounded-lg hover:bg-red-700 transition">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="flex">
+            <!-- User Sidebar -->
+            <aside class="w-64 bg-gray-800 text-white min-h-screen">
+                <nav class="p-4 space-y-2">
+                    <a href="#" onclick="showUserSection('user-home'); return false;" class="user-nav-item flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-700 transition">
+                        <i data-lucide="home" class="w-5 h-5"></i>
+                        <span>Beranda</span>
+                    </a>
+                    <a href="#" onclick="showUserSection('user-berita'); return false;" class="user-nav-item flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-700 transition">
+                        <i data-lucide="newspaper" class="w-5 h-5"></i>
+                        <span>Berita Sekolah</span>
+                    </a>
+                    <a href="#" onclick="showUserSection('user-galeri'); return false;" class="user-nav-item flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-700 transition">
+                        <i data-lucide="image" class="w-5 h-5"></i>
+                        <span>Galeri</span>
+                    </a>
+                    <a href="#" onclick="showUserSection('user-kalender'); return false;" class="user-nav-item flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-700 transition">
+                        <i data-lucide="calendar" class="w-5 h-5"></i>
+                        <span>Kalender Acara</span>
+                    </a>
+                    <a href="#" onclick="showUserSection('user-profil'); return false;" class="user-nav-item flex items-center space-x-2 p-3 rounded-lg hover:bg-gray-700 transition">
+                        <i data-lucide="id-card" class="w-5 h-5"></i>
+                        <span>Profil</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- User Content Area -->
+            <main class="flex-1 p-8 bg-gray-50">
+                <!-- User Home -->
+                <div id="user-home" class="user-section">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-4">Selamat Datang di Portal Siswa & Orang Tua</h2>
+                    <p class="text-gray-700 mb-6">
+                        Di portal ini Anda dapat melihat ringkasan berita terbaru, galeri kegiatan, serta kalender acara penting sekolah.
+                    </p>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-lg shadow-lg p-6">
+                            <div class="flex items-center mb-3">
+                                <div class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center mr-3">
+                                    <i data-lucide="bell" class="w-5 h-5 text-blue-900"></i>
+                                </div>
+                                <h3 class="font-semibold text-blue-900">Info Terbaru</h3>
+                            </div>
+                            <p class="text-gray-700 text-sm">
+                                Lihat pengumuman dan berita terkini yang berkaitan dengan kegiatan belajar mengajar di sekolah.
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-lg p-6">
+                            <div class="flex items-center mb-3">
+                                <div class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center mr-3">
+                                    <i data-lucide="calendar" class="w-5 h-5 text-blue-900"></i>
+                                </div>
+                                <h3 class="font-semibold text-blue-900">Kalender Acara</h3>
+                            </div>
+                            <p class="text-gray-700 text-sm">
+                                Pantau jadwal ujian, libur sekolah, dan kegiatan penting lainnya sepanjang tahun ajaran.
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-lg p-6">
+                            <div class="flex items-center mb-3">
+                                <div class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center mr-3">
+                                    <i data-lucide="users" class="w-5 h-5 text-blue-900"></i>
+                                </div>
+                                <h3 class="font-semibold text-blue-900">Komunikasi</h3>
+                            </div>
+                            <p class="text-gray-700 text-sm">
+                                Informasi ini membantu orang tua dan siswa tetap terhubung dengan aktivitas sekolah.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Berita -->
+                <div id="user-berita" class="user-section hidden">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6">Berita Sekolah</h2>
+                    <div id="userBeritaContainer" class="space-y-4">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+                </div>
+
+                <!-- User Galeri -->
+                <div id="user-galeri" class="user-section hidden">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6">Galeri Kegiatan</h2>
+                    <div id="userGaleriContainer" class="grid md:grid-cols-3 gap-4">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+                </div>
+
+                <!-- User Kalender -->
+                <div id="user-kalender" class="user-section hidden">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6">Kalender Acara Sekolah</h2>
+                    <div id="userAcaraContainer" class="space-y-4">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+                </div>
+
+                <!-- User Profil -->
+                <div id="user-profil" class="user-section hidden">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6">Profil Pengguna</h2>
+                    <div class="bg-white rounded-lg shadow-lg p-6 max-w-xl">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 rounded-full bg-blue-900 flex items-center justify-center mr-4">
+                                <i data-lucide="user" class="w-8 h-8 text-yellow-400"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-blue-900" id="userProfileName">User Portal</h3>
+                                <p class="text-gray-600 text-sm">Akun demo (data hanya contoh)</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3 text-gray-700 text-sm">
+                            <p><span class="font-semibold">Peran:</span> Siswa / Orang Tua (Demo)</p>
+                            <p><span class="font-semibold">Email:</span> user@smpgri3bogor.sch.id</p>
+                            <p><span class="font-semibold">Catatan:</span> Data pada portal ini bersifat dummy hanya untuk keperluan desain tampilan.</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Preview Berita Modal -->
+    <div id="previewBeritaModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg p-8 max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-blue-900">Preview Berita</h2>
+                <button onclick="closePreviewBerita()" class="text-gray-500 hover:text-gray-700">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div id="previewBeritaContent">
+                <!-- Preview content akan diisi oleh JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
